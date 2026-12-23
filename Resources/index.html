@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>mdview</title>
+<link rel="stylesheet" href="vendor/katex.min.css">
+<link rel="stylesheet" href="reader.css">
+</head>
+<body>
+<aside id="side">
+  <div class="cap"></div>
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" fill="currentColor"><path d="M1 6 14.5 12V31L1 25zM17 12l13-6v19l-13 6z" /><path d="m17 12 9-11v19L17 31" fill="#70a386"/><path d="m6 0 13 6-4 3-9-4z" fill="#d38b42"/></svg>mdview</div>
+  <div class="label">Open files<button data-act="open" title="Open files (⌘O)" data-icon="plus"></button></div>
+  <div id="files"></div>
+  <div class="rule"></div>
+  <div class="label">Outline<button data-act="collapse" title="Toggle outline" data-icon="down"></button></div>
+  <nav id="outline" aria-label="Document outline"></nav>
+  <div id="bottom"><button id="open" data-act="open"><i data-icon="folder"></i>Open file<kbd>⌘O</kbd></button></div>
+</aside>
+<button id="toggle" title="Toggle sidebar (⌘\)" data-act="sidebar" data-icon="panel"></button>
+<main>
+  <header>
+    <div id="title"><i data-icon="doc"></i><span id="filename"></span></div>
+    <div id="modes" class="segment">
+      <button data-act="read" title="Read (⌘1)"><i data-icon="book"></i><span>Read</span></button>
+      <button data-act="split" title="Split (⌘2)"><i data-icon="split"></i><span>Split</span></button>
+      <button data-act="source" title="Source (⌘3)"><i data-icon="code"></i><span>Source</span></button>
+    </div>
+    <div class="actions">
+      <button title="Find (⌘F)" data-act="find" data-icon="find"></button>
+      <button title="Reading preferences" class="aa" data-act="style">Aa</button>
+      <button title="More options" data-act="more" data-icon="more"></button>
+    </div>
+  </header>
+  <div id="panes">
+    <section id="source" tabindex="0" aria-label="Markdown source"><pre id="raw"></pre></section>
+    <section id="reader" tabindex="0" aria-label="Rendered document"><article id="page"></article></section>
+  </div>
+  <footer><i data-icon="clock"></i><span id="duration"></span><b>·</b><span id="count"></span>
+  <div class="space"></div><span id="pct"></span><progress max="100" value="0" aria-label="Reading progress"></progress></footer>
+</main>
+<div id="find" class="popover" hidden>
+  <i data-icon="find"></i><input placeholder="Find in document" type="text" spellcheck="false" aria-label="Search text">
+  <span id="hits"></span>
+  <button data-act="prev" data-icon="up" title="Previous match"></button><button data-act="next" data-icon="down" title="Next match"></button>
+  <button data-act="dismiss" data-icon="close" title="Close search"></button>
+</div>
+<div id="style" class="popover" hidden>
+  <strong>Reading preferences</strong>
+  <label>Appearance</label>
+  <div class="choices" id="themes">
+    <button data-theme="auto">Auto</button><button data-theme="light">Light</button><button data-theme="paper">Paper</button><button data-theme="dark">Dark</button>
+  </div>
+  <label>Typeface</label>
+  <div class="choices"><button data-font="serif">Serif</button><button data-font="sans">Sans</button><button data-font="mono">Mono</button></div>
+  <div class="sizes"><span>Text size</span><button data-act="minus" data-icon="minus" title="Smaller"></button>
+  <button id="size" data-act="reset" title="Reset size"></button><button data-act="plus" data-icon="plus" title="Larger"></button></div>
+  <label>Page width</label><div class="choices"><button data-width="580">Narrow</button><button data-width="740">Regular</button><button data-width="940">Wide</button></div>
+</div>
+<div id="more" class="popover" hidden>
+  <button data-act="print"><i data-icon="print"></i>Print / Save as PDF…<kbd>⌘P</kbd></button>
+  <button data-act="copy"><i data-icon="copy"></i>Copy Markdown</button>
+  <button data-act="reveal"><i data-icon="folder"></i>Reveal in Finder<kbd>⇧⌘R</kbd></button>
+  <button data-act="reload"><i data-icon="reload"></i>Reload<kbd>⌘R</kbd></button>
+  <div class="rule"></div>
+  <button data-act="guide"><i data-icon="book"></i>Welcome to mdview</button>
+  <button data-act="close"><i data-icon="close"></i>Close document<kbd>⌘W</kbd></button>
+</div>
+<div id="drop">Drop Markdown files to open</div>
+<div id="toast" role="status" hidden></div>
+<script src="vendor/marked.min.js"></script><script src="vendor/highlight.min.js"></script><script src="vendor/katex.min.js"></script>
+<script src="landscape.js"></script><script src="reader.js"></script>
+</body>
+</html>
