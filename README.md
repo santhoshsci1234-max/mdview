@@ -4,7 +4,7 @@ mdview is a read-only Markdown viewer for Apple silicon Macs running macOS 13 or
 
 ## How mdview was made
 
-mdview is a personal project inspired by Markdific. I chose the idea and provided feedback on the interface. OpenAI Codex generated the implementation and ran the initial build and UI checks. This is an independent project with no affiliation with Markdific.
+mdview is a personal project. 
 
 ## Open a document
 
